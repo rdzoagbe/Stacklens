@@ -40,22 +40,30 @@ describe('the hero says who it is for and what to do first', () => {
     expect(tr()).not.toMatch(/lp_hero_h1_line[12]:/);
   });
 
-  it('the body no longer addresses only the overwhelmed ops person', () => {
-    // That line still exists — it moved into the SMB card below, where it
-    // belongs. It must not be the hero body, which now speaks to the buyer.
+  it('the body speaks to the business owner, and still names accountants', () => {
+    // December 2026: a month of accountant-only outreach brought no one, so
+    // the hero now speaks to the owner of the bank account first. The old
+    // "one person chasing" line lives in the SMB card below.
     expect(en('lp_hero_body')).not.toMatch(/one person chasing/i);
-    expect(en('lp_hero_body')).toMatch(/fifty/i);
+    expect(en('lp_hero_body')).toMatch(/your bank export/i);
+    expect(en('lp_hero_body')).toMatch(/never leaves your computer/i);
+    expect(en('lp_hero_body')).toMatch(/accountants/i);
   });
 
-  it('the primary CTA is the free audit, as a link, with only the demo beside it', () => {
+  it('the first button shows the sample result, then the visitor’s own file, then the demo', () => {
+    // Asking for a bank file before showing anything was the biggest wall:
+    // the first click now opens the audit on sample data (?sample=1).
     const src = page();
     const hero = src.slice(src.indexOf('{/* ── HERO ── */}'), src.indexOf("{/* ── WHO IT'S FOR ── "));
     expect(hero, 'the hero must exist between those markers').not.toBe('');
-    const firstCta = hero.indexOf('<Link to="/audit-saas"');
+    const sample = hero.indexOf('<Link to="/audit-saas?sample=1"');
+    const own = hero.indexOf('<Link to="/audit-saas"');
     const demo = hero.indexOf("t('lp_cta_demo')");
-    expect(firstCta, 'no audit link in the hero').toBeGreaterThan(-1);
-    expect(firstCta, 'the audit must come before the demo').toBeLessThan(demo);
-    // One primary action: sign-up lives in the menu, not as a second button here.
+    expect(sample, 'no sample link in the hero').toBeGreaterThan(-1);
+    expect(own, 'no link to run it on your own file').toBeGreaterThan(sample);
+    expect(demo, 'the demo comes last').toBeGreaterThan(own);
+    expect(hero).toMatch(/t\('lp_cta_sample'\)/);
+    // Sign-up lives in the menu, not as a button here.
     expect(hero).not.toMatch(/lp_cta_start/);
   });
 
@@ -106,7 +114,7 @@ describe('the audience section names both buyers and routes each', () => {
   it('every key it renders exists in English and French', () => {
     const keys = [...new Set([...src().matchAll(/\bt\('([a-z0-9_]+)'/g)].map(m => m[1]))];
     expect(keys.length).toBeGreaterThan(8);
-    for (const k of [...keys, 'lp_cta_audit', 'lp_hero_badge', 'audit_title_1', 'audit_title_2', 'lp_hero_body']) {
+    for (const k of [...keys, 'lp_cta_audit', 'lp_cta_sample', 'lp_cta_own_file', 'lp_hero_badge', 'audit_title_1', 'audit_title_2', 'lp_hero_body']) {
       expect(tr().split(k + ':').length - 1, `${k} needs EN and FR`).toBeGreaterThanOrEqual(2);
     }
   });

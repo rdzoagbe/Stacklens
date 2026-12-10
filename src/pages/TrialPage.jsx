@@ -179,7 +179,11 @@ export function TrialPage() {
           visitor nothing (no account, nothing uploaded) and it IS the product's
           core claim, demonstrated. The headline is the audit page's own; the
           previous one quoted "80 tools" with no source. Beside it, an example of
-          what the audit returns, labelled as an example. */}
+          what the audit returns, labelled as an example.
+          Since December 2026 it speaks to the business owner first (the
+          accountant-only pitch brought no one), and the first button shows the
+          sample result, so nobody has to hand over a bank file to see what
+          they would get. */}
       <section className="relative z-10 pt-16 pb-20 px-6">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -191,10 +195,15 @@ export function TrialPage() {
               {t('lp_hero_body')}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4">
-              <Link to="/audit-saas"
-                onClick={() => track('cta_click', { location: 'hero_primary', target: 'audit' })}
+              <Link to="/audit-saas?sample=1"
+                onClick={() => track('cta_click', { location: 'hero_primary', target: 'audit_sample' })}
                 className="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 rounded-xl text-base font-semibold text-white text-center sm:whitespace-nowrap transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
-                {t('lp_cta_audit')}
+                {t('lp_cta_sample')}
+              </Link>
+              <Link to="/audit-saas"
+                onClick={() => track('cta_click', { location: 'hero_own_file', target: 'audit' })}
+                className="px-2 py-3.5 text-base font-semibold text-brand-text hover:text-white text-center sm:text-left transition-colors">
+                {t('lp_cta_own_file')}
               </Link>
               <button
                 onClick={() => { track('cta_click', { location: 'hero_demo' }); startDemo(); navigate('/dashboard'); }}

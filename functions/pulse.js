@@ -47,6 +47,8 @@ const PULSE_PAGES = {
 const PULSE_CAMPAIGNS = [
   'fr', 'fr-relance', 'be-lu', 'pt', 'uk-ie', 'us', 'ch', 'nl', 'qc',
   'linkedin', 'newsletter',
+  // Public launches, one tag per channel (December 2026).
+  'hn', 'reddit', 'ih', 'forum', 'ph',
 ];
 
 /** A campaign tag from the list, `other` for any other tag, `direct` for none. */
