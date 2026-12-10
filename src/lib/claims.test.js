@@ -698,9 +698,12 @@ describe('§13 the landing page says what each data path gives and where it runs
     expect(copy('en', 'lp_step1_desc')).toMatch(/bank export or an FEC file for the free audit/);
     expect(copy('en', 'lp_step2_desc')).toMatch(/From a bank file:[^.]*\. From your tools and people:/);
     expect(read('src/components/ImportWizard.jsx')).toMatch(/t\('preview_title'\)/);
-    // The hero promised "who still has access" from a bank export: access
-    // comes from the client's tools and people, and the sentence says so.
-    expect(copy('en', 'lp_hero_body')).toMatch(/turns them into a SaaS audit per client: [^.]*renewals\. Add the client's tools and people to see who still has access\./);
+    // The hero once promised "who still has access" from a bank export:
+    // access comes only from the tools-and-people file. Since December 2026
+    // the hero speaks of the bank export alone, so it promises no access at all.
+    for (const lang of LANGS) {
+      expect(copy(lang, 'lp_hero_body'), lang).not.toMatch(/access|accès|Zugriff|acceso|acesso/i);
+    }
     expect(copy('en', 'lp_hero_body')).not.toMatch(/invoices/);
     for (const lang of LANGS) {
       expect(copy(lang, 'lp_step1_desc'), lang).not.toMatch(/automati/i);
